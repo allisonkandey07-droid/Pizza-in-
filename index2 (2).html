@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza In - Lubumbashi</title>
+<link rel="stylesheet" href="style.css">
+<style type="text/css" id="dcoder_stylesheet">body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #4B0082; /* violet profond */
+    color: #fff;
+}
+
+.page{
+    padding: 20px;
+}
+
+.hidden{
+    display: none;
+}
+
+h1, h2{
+    text-align: center;
+}
+
+.menu-section{
+    margin-bottom: 30px;
+}
+
+.catalog-vertical{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-item{
+    background-color: #6A0DAD; /* violet plus clair */
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-item img{
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.menu-item p{
+    margin: 0;
+    flex: 1;
+}
+
+.menu-item .price{
+    color: #FFD700; /* jaune doré */
+    font-weight: bold;
+}
+
+button{
+    background-color: #FFD700; /* jaune doré */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover{
+    background-color: #FFA500;
+}
+
+#cart{
+    background-color: #3B006F; /* violet foncé */
+    padding: 15px;
+    border-radius: 10px;
+}
+
+#cart h3{
+    text-align: center;
+}
+
+#cart-items{
+    list-style: none;
+    padding-left: 0;
+}</style></head>
+<body>
+
+<!-- PAGE DE GARDE -->
+<div id="home-page" class="page">
+    <h1>Pizza In 🍕</h1>
+    <p class="tagline">La pizza à votre porte !</p>
+    <p>📞 Contactez-nous : 0897060734</p>
+    <form id="client-form">
+        <input type="text" id="client-name" placeholder="Votre nom" required>
+        <input type="tel" id="client-phone" placeholder="Votre numéro" required>
+        <input type="email" id="client-email" placeholder="Votre email" required>
+        <button type="submit">Valider</button>
+    </form>
+    <p>🔑 Accès Admin : <input type="password" id="admin-pass" placeholder="Code Admin"><button onclick="loginAdmin()">Entrer</button></p>
+</div>
+
+<!-- CATALOGUE -->
+<div id="catalog-page" class="page hidden">
+
+    <!-- PIZZAS -->
+    <section class="menu-section">
+        <h2>Pizzas 🍕</h2>
+        <div class="catalog-vertical">
+            <div class="menu-item">
+                <img src="images/pizza_moyenne_boisson.jpg" alt="Pizza moyenne + boisson">
+                <p>Pizza moyenne + boisson</p>
+                <p class="price">22 500 FC</p>
+                <button onclick="addToCart('Pizza moyenne + boisson', 22500)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/2_pizzas_moyennes.jpg" alt="2 pizzas moyennes">
+                <p>2 pizzas moyennes</p>
+                <p class="price">26 000 FC</p>
+                <button onclick="addToCart('2 pizzas moyennes', 26000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/2_pizzas_grandes.jpg" alt="2 pizzas grandes">
+                <p>2 pizzas grandes</p>
+                <p class="price">41 000 FC</p>
+                <button onclick="addToCart('2 pizzas grandes', 41000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/trio_vendredi.jpg" alt="Trio de pizzas moyennes">
+                <p>Trio de pizzas moyennes (Vendredi)</p>
+                <p class="price">38 000 FC</p>
+                <button onclick="addToCart('Trio de pizzas moyennes', 38000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/double_delice.jpg" alt="Double Délice Jeudi">
+                <p>Jeudi “Double Délice” 1 achetée = 1 offerte</p>
+                <p class="price">Selon la pizza choisie</p>
+                <button onclick="addToCart('Double Délice', 0)">Ajouter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOISSONS -->
+    <section class="menu-section">
+        <h2>Boissons 🥤</h2>
+        <div class="catalog-vertical">
+            <div class="menu-item">
+                <img src="images/coca_canette.jpg" alt="Coca-Cola 33cl">
+                <p>Coca-Cola (33cl)</p>
+                <p class="price">2 000 FC</p>
+                <button onclick="addToCart('Coca-Cola 33cl', 2000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/coca_bouteille.jpg" alt="Coca-Cola 50cl">
+                <p>Coca-Cola (50cl)</p>
+                <p class="price">2 500 – 3 000 FC</p>
+                <button onclick="addToCart('Coca-Cola 50cl', 2500)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/fanta_canette.jpg" alt="Fanta 33cl">
+                <p>Fanta (33cl)</p>
+                <p class="price">2 000 FC</p>
+                <button onclick="addToCart('Fanta 33cl', 2000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/sprite_canette.jpg" alt="Sprite 33cl">
+                <p>Sprite (33cl)</p>
+                <p class="price">2 000 FC</p>
+                <button onclick="addToCart('Sprite 33cl', 2000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/eau_min.jpg" alt="Eau minérale 50cl">
+                <p>Eau minérale (50cl)</p>
+                <p class="price">1 500 – 2 000 FC</p>
+                <button onclick="addToCart('Eau minérale', 1500)">Ajouter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTRES PLATS -->
+    <section class="menu-section">
+        <h2>Autres plats 🍽️</h2>
+        <div class="catalog-vertical">
+            <div class="menu-item">
+                <img src="images/soupe_pomme_de_terre.jpg" alt="Soupe pomme de terre">
+                <p>Soupe pomme de terre</p>
+                <p class="price">3 000 FC</p>
+                <button onclick="addToCart('Soupe pomme de terre', 3000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/soupe_potimarron.jpg" alt="Soupe potimarron">
+                <p>Soupe potimarron</p>
+                <p class="price">3 000 FC</p>
+                <button onclick="addToCart('Soupe potimarron', 3000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/soupe_legumes.jpg" alt="Bouillon de légumes">
+                <p>Bouillon de légumes</p>
+                <p class="price">3 000 FC</p>
+                <button onclick="addToCart('Bouillon de légumes', 3000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/salade_mixte.jpg" alt="Salade mixte">
+                <p>Salade mixte</p>
+                <p class="price">5 000 FC</p>
+                <button onclick="addToCart('Salade mixte', 5000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/penne_carbonara.jpg" alt="Penne Carbonara">
+                <p>Penne Carbonara</p>
+                <p class="price">7 000 FC</p>
+                <button onclick="addToCart('Penne Carbonara', 7000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/penne_bolognaise.jpg" alt="Penne Bolognaise">
+                <p>Penne Bolognaise</p>
+                <p class="price">7 000 FC</p>
+                <button onclick="addToCart('Penne Bolognaise', 7000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/penne_napolitaine.jpg" alt="Penne Napolitaine">
+                <p>Penne Napolitaine</p>
+                <p class="price">7 000 FC</p>
+                <button onclick="addToCart('Penne Napolitaine', 7000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/penne_pesto.jpg" alt="Penne Pesto">
+                <p>Penne Pesto</p>
+                <p class="price">7 000 FC</p>
+                <button onclick="addToCart('Penne Pesto', 7000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/ravioles_5_fromages.jpg" alt="Ravioles 5 fromages">
+                <p>Ravioles aux 5 fromages</p>
+                <p class="price">8 000 FC</p>
+                <button onclick="addToCart('Ravioles 5 fromages', 8000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/lasagnes.jpg" alt="Lasagnes avec salade verte">
+                <p>Lasagnes avec salade verte</p>
+                <p class="price">8 000 FC</p>
+                <button onclick="addToCart('Lasagnes', 8000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/plateau_charcuterie.jpg" alt="Plateau charcuterie">
+                <p>Plateau de charcuterie montagne</p>
+                <p class="price">12 000 FC</p>
+                <button onclick="addToCart('Plateau de charcuterie', 12000)">Ajouter</button>
+            </div>
+            <div class="menu-item">
+                <img src="images/planche_fromage.jpg" alt="Planche de fromages">
+                <p>Planche de fromages</p>
+                <p class="price">10 000 FC</p>
+                <button onclick="addToCart('Planche de fromages', 10000)">Ajouter</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANIER -->
+    <div id="cart">
+        <h3>Panier</h3>
+        <ul id="cart-items"></ul>
+        <p>Total : <span id="cart-total">0</span> FC</p>
+        <button onclick="checkout()">Commander via WhatsApp</button>
+    </div>
+
+</div>
+
+<!-- ADMIN -->
+<div id="admin-panel" class="page hidden">
+    <h1>Tableau de bord Admin</h1>
+    <h2>Historique des commandes</h2>
+    <table id="orders-table">
+        <tbody><tr>
+            <th>Date / Heure</th>
+            <th>Client</th>
+            <th>Téléphone</th>
+            <th>Articles</th>
+            <th>Total FC</th>
+            <th>Adresse livraison</th>
+        </tr>
+    </tbody></table>
+</div>
+
+<script src="script.js"></script>
+
+<script type="text/javascript" id="dcoder_script">let cart = [];
+let total = 0;
+
+function addToCart(item, price){
+    cart.push({item, price});
+    total += price;
+    updateCart();
+}
+
+function updateCart(){
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    cartItems.innerHTML = '';
+    cart.forEach((product)=>{
+        const li = document.createElement('li');
+        li.textContent = `${product.item} - ${product.price} FC`;
+        cartItems.appendChild(li);
+    });
+    cartTotal.textContent = total;
+}
+
+function checkout(){
+    if(cart.length === 0){
+        alert('Votre panier est vide !');
+        return;
+    }
+
+    const name = document.getElementById('client-name').value.trim();
+    const phone = document.getElementById('client-phone').value.trim();
+    const email = document.getElementById('client-email').value.trim();
+    const address = prompt("Entrez votre adresse de livraison :");
+
+    if(!name || !phone || !email || !address){
+        alert("Veuillez remplir toutes les informations et l'adresse !");
+        return;
+    }
+
+    let receipt = "===== Reçu Pizza In =====\n";
+    receipt += `Nom : ${name}\nTéléphone : ${phone}\nEmail : ${email}\nAdresse livraison : ${address}\n`;
+    receipt += "------------------------\n";
+    cart.forEach(item=>{
+        receipt += `${item.item} - ${item.price} FC\n`;
+    });
+    receipt += "------------------------\n";
+    receipt += `Total : ${total} FC\nMerci pour votre commande ! 🍕`;
+
+    const order = {
+        date: new Date().toLocaleString(),
+        name,
+        phone,
+        email,
+        items: cart.map(i=>i.item + " - " + i.price + " FC").join("\n"),
+        total,
+        address
+    };
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+
+    const phoneAdmin = "243897060734";
+    const whatsappUrl = `https://wa.me/${phoneAdmin}?text=${encodeURIComponent(receipt)}`;
+    window.open(whatsappUrl, "_blank");
+
+    cart = [];
+    total = 0;
+    updateCart();
+}
+
+const adminCode = "zubaboy";
+function loginAdmin(){
+    const input = document.getElementById('admin-pass').value;
+    if(input === adminCode){
+        document.getElementById('home-page').classList.add('hidden');
+        document.getElementById('catalog-page').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        loadOrders();
+    } else {
+        alert("Code Admin incorrect !");
+    }
+}
+
+function loadOrders(){
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+    const table = document.getElementById('orders-table');
+    table.querySelectorAll('tr:not(:first-child)').forEach(tr => tr.remove());
+    orders.forEach(order=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${order.date}</td>
+                        <td>${order.name}</td>
+                        <td>${order.phone}</td>
+                        <td>${order.items}</td>
+                        <td>${order.total}</td>
+                        <td>${order.address ? `<a href="https://www.google.com/maps/search/${encodeURIComponent(order.address)}" target="_blank">${order.address}</a>` : ''}</td>`;
+        table.appendChild(tr);
+    });
+}
+
+document.getElementById('client-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('client-name').value.trim();
+    const phone = document.getElementById('client-phone').value.trim();
+    const email = document.getElementById('client-email').value.trim();
+    if(name && phone && email){
+        document.getElementById('home-page').classList.add('hidden');
+        document.getElementById('catalog-page').classList.remove('hidden');
+        alert(`Bienvenue ${name} !`);
+    } else {
+        alert('Veuillez remplir tous les champs.');
+    }
+});</script></body></html>
